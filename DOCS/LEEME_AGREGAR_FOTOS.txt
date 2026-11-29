@@ -1,0 +1,44 @@
+================================================================================
+LEEME - AGREGAR_FOTOS.py
+================================================================================
+
+DESCRIPCION
+-----------
+Lee un libro de Excel, busca las imagenes asociadas a cada fila segun el codigo
+de identificacion (columna D) y el mes (columna A o nombre de la hoja), las
+redimensiona a un maximo de 200x200 px manteniendo su proporcion y las inserta
+en la columna F ajustando dimensiones de celda. Al finalizar, guarda un nuevo
+archivo Excel e informa los registros sin imagen o sin ID.
+
+FUNCIONALIDAD PRINCIPAL
+----------------------
+- Normalizacion de identificadores numericos o de texto desde la columna D.
+- Resolucion de subcarpeta por mes (exacta o sin distinguir mayusculas/
+  minusculas), con respaldo al nombre de la hoja si la columna A esta vacia.
+- Redimensionado proporcional a 200x200 px (PNG temporal en `_temp_200px`) e
+  insercion en la columna F con ajuste de altura de fila y ancho de columna.
+- Reporte en consola de total de imagenes insertadas y registros faltantes.
+
+REQUISITOS
+----------
+- Python 3.8 o superior.
+- Librerias externas: `openpyxl` y `Pillow` (`pip install openpyxl Pillow`).
+
+COMO EJECUTARLO
+---------------
+1. Abre una terminal (PowerShell o CMD) y ubica la carpeta del proyecto.
+2. Instala las dependencias si aun no las tienes:
+   pip install -r requirements.txt
+3. Revisa y ajusta las rutas y columnas en la seccion CONFIGURACION del script
+   (`EXCEL_PATH`, `OUTPUT_EXCEL_PATH`, `IMG_BASE_DIR`, `HOJAS_A_PROCESAR`,
+   `COL_MES`, `COL_ID`, `COL_FOTO`).
+4. Ejecuta:
+   python .\reporte_excel_fotos\AGREGAR_FOTOS.py
+
+NOTAS PARA PORTAFOLIO Y USO
+---------------------------
+- No sobrescribe el Excel original: genera un archivo de salida independiente
+  (`OUTPUT_EXCEL_PATH`).
+- Se crea una carpeta temporal `_temp_200px` dentro de `IMG_BASE_DIR` para las
+  imagenes redimensionadas; conviene excluirla en `.gitignore` si queda dentro
+  del directorio de trabajo.

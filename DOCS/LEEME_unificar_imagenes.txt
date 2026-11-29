@@ -1,0 +1,40 @@
+================================================================================
+LEEME - unificar_imagenes.py
+================================================================================
+
+DESCRIPCION
+-----------
+Consolida las imagenes unicas (segun hash SHA-256) de la Carpeta 1 y la
+Carpeta 2 en una nueva carpeta unificada, omitiendo duplicados tanto entre
+ambas carpetas como internos dentro de cada una.
+
+CARPETAS CONFIGURADAS POR DEFECTO
+--------------------------------
+- Carpeta 1:   entrada/carpeta_1
+- Carpeta 2:   entrada/carpeta_2
+- Unificada:   salida/unificada
+
+Las carpetas de origen no se modifican ni se borran. Se da prioridad a los
+archivos encontrados primero en Carpeta 1 y luego se agregan los nuevos de
+Carpeta 2. Si dos archivos distintos comparten la misma ruta relativa, se
+agrega un sufijo corto del hash para evitar sobrescribirlos.
+
+REQUISITOS
+----------
+- Python 3.8 o superior (usa unicamente librerias estandar: hashlib, shutil,
+  pathlib). No requiere instalaciones adicionales con pip.
+
+COMO EJECUTARLO
+---------------
+1. Abre una terminal (PowerShell o CMD).
+2. Ubicate en la carpeta donde guardaste el script, por ejemplo:
+   cd "C:\Users\LINA\Downloads"
+3. Ejecuta el archivo:
+   python .\unificar_imagenes.py
+
+AJUSTES UTILES
+--------------
+- Cambiar rutas: edita las variables CARPETA_1, CARPETA_2 y
+  CARPETA_UNIFICADA dentro del bloque `if __name__ == "__main__":`.
+- Incluir o excluir subcarpetas: modifica el parametro `recursivo=True` o
+  `recursivo=False`.

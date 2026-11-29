@@ -1,0 +1,42 @@
+================================================================================
+LEEME - copiar_faltantes.py
+================================================================================
+
+DESCRIPCION
+-----------
+Compara las imagenes de dos carpetas mediante su hash SHA-256 (contenido byte
+a byte) y copia hacia una carpeta llamada "faltantes" aquellas imagenes que
+existen en la Carpeta 2 pero que no estan presentes en la Carpeta 1.
+
+CARPETAS CONFIGURADAS POR DEFECTO
+--------------------------------
+- Carpeta 1:   entrada/carpeta_1
+- Carpeta 2:   entrada/carpeta_2
+- faltantes:   salida/faltantes
+
+Las carpetas 1 y 2 no se modifican ni se eliminan. Si la carpeta "faltantes"
+no existe, el script la crea automaticamente conservando la estructura de
+subcarpetas relativa a la Carpeta 2.
+
+REQUISITOS
+----------
+- Python 3.8 o superior (usa unicamente librerias estandar: hashlib, shutil,
+  pathlib). No requiere instalaciones adicionales con pip.
+
+COMO EJECUTARLO
+---------------
+1. Abre una terminal (PowerShell o CMD).
+2. Ubicate en la carpeta donde guardaste el script, por ejemplo:
+   cd "C:\Users\LINA\Downloads"
+3. Ejecuta el archivo:
+   python .\copiar_faltantes.py
+
+AJUSTES UTILES
+--------------
+- Cambiar rutas: edita las variables CARPETA_1, CARPETA_2 y CARPETA_FALTANTES
+  dentro del bloque `if __name__ == "__main__":`.
+- Buscar solo en la carpeta principal (sin subcarpetas): cambia `recursivo=True`
+  a `recursivo=False`.
+- Guardar todas las imagenes sueltas dentro de "faltantes" (sin subcarpetas):
+  cambia `destino = dir_faltantes / ruta_relativa` por
+  `destino = dir_faltantes / origen.name`.

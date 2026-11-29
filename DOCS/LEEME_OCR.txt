@@ -1,0 +1,38 @@
+================================================================================
+LEEME - extraccion_recibos_ocr.py
+================================================================================
+
+DESCRIPCION
+-----------
+Procesa imagenes de recibos o comprobantes mediante reconocimiento optico de
+caracteres (OCR) para extraer texto y estructurar datos relevantes en un
+formato tabular o archivo de salida para su posterior analisis o validacion.
+
+FUNCIONALIDAD PRINCIPAL
+----------------------
+- Lectura de imagenes de recibos desde una carpeta de entrada.
+- Extraccion de texto mediante motor OCR.
+- Limpieza y organizacion de campos detectados para facilitar su uso en datos.
+
+REQUISITOS
+----------
+- Python 3.8 o superior.
+- Librerias de procesamiento de imagenes y OCR (por ejemplo: Pillow, EasyOCR o
+  pytesseract, segun el motor configurado en el script).
+- Si se utiliza Tesseract en Windows, debe estar instalado en el sistema y su
+  ruta configurada si no esta en el PATH.
+
+COMO EJECUTARLO
+---------------
+1. Abre una terminal (PowerShell o CMD) y ubica la carpeta del proyecto.
+2. Verifica o instala las dependencias necesarias:
+   pip install -r requirements.txt
+3. Ajusta las rutas de entrada y salida en el script y ejecuta:
+   python .\ocr_recibos\extraer_recibos.py
+
+NOTAS PARA PORTAFOLIO Y USO
+---------------------------
+- La precision del OCR depende de la nitidez, iluminacion, resolucion y
+  orientacion de cada imagen de recibo.
+- Se recomienda revisar los resultados extraidos antes de incorporarlos a
+  procesos definitivos de datos.
